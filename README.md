@@ -1,12 +1,12 @@
-# 🎧 Music Streaming Trends: Statistical Analysis and Forecasting
+# Music Streaming Trends: Statistical Analysis and Forecasting
 
 **What makes a track popular, and where is pop music heading?** Inferential statistics on 114,000 tracks and Prophet forecasting on 9.8 million daily chart entries.
 
 [![Key messages of the study](images/preview_key_messages.png)](https://p9-streaming-musical.vercel.app)
 
-👉 **[View the interactive presentation](https://p9-streaming-musical.vercel.app)** · Project 9 of the OpenClassrooms Data Analyst program · Deliverables (notebooks, slides) are in French.
+**[View the interactive presentation](https://p9-streaming-musical.vercel.app)** · Project 9 of the OpenClassrooms Data Analyst program · Deliverables (notebooks, slides) are in French.
 
-## 📋 Business context
+## Business context
 
 MeloWave is an independent music distributor (fictional case). Its Head of Music Insights wants her advice to labels to be based on data rather than intuition. She asks two questions:
 
@@ -15,7 +15,7 @@ MeloWave is an independent music distributor (fictional case). Its Head of Music
 
 The goal is to help labels plan their release calendar: which genres to push, in which markets, and when.
 
-## 🎯 Key results
+## Key results
 
 - **Genre drives popularity, sound does not.** Genre explains **27%** of a track's popularity (Kruskal-Wallis ε²). No audio feature explains more than **2%**.
 - **A p-value is not enough.** With 113,549 rows, almost everything becomes significant: danceability has a p-value of 4 × 10⁻³¹ yet explains only 0.1% of popularity. Every test is therefore paired with an effect size.
@@ -25,7 +25,7 @@ The goal is to help labels plan their release calendar: which genres to push, in
 
 ![Share of popularity explained: genre vs audio features](images/genre_vs_audio.png)
 
-## 📁 Data
+## Data
 
 | File | Content | Size |
 |---|---|---|
@@ -35,7 +35,7 @@ The goal is to help labels plan their release calendar: which genres to push, in
 
 The data was provided by OpenClassrooms and is not included in this repository (see [`data/README.md`](data/README.md)).
 
-## 🔬 Approach
+## Approach
 
 ### Part 1: catalog analysis ([notebook](notebooks/01_analyse_catalogue.ipynb))
 
@@ -63,7 +63,7 @@ The data was provided by OpenClassrooms and is not included in this repository (
 
 ![Forecast vs actual on the test period](images/forecast_evaluation.png)
 
-## 🎓 Skills
+## Skills
 
 - Audit and clean a dataset, and document every decision
 - Choose a statistical test after checking its assumptions (normality, expected frequencies)
@@ -72,7 +72,7 @@ The data was provided by OpenClassrooms and is not included in this repository (
 - Train and evaluate a forecasting model without data leakage
 - Translate statistical results into recommendations for a non-technical audience
 
-## 🛠️ Tech stack
+## Tech stack
 
 | Tool | Use |
 |---|---|
@@ -82,7 +82,7 @@ The data was provided by OpenClassrooms and is not included in this repository (
 | Plotly | Interactive charts, reused in the presentation |
 | Jupyter | Analysis environment |
 
-## 🗂️ Repository structure
+## Repository structure
 
 ```
 ├── notebooks/
@@ -102,7 +102,7 @@ The data was provided by OpenClassrooms and is not included in this repository (
 
 The notebooks are large because their Plotly charts are saved inside them. If GitHub does not render them, open them with nbviewer: [Part 1](https://nbviewer.org/github/bader28-lab/music-streaming-trends-forecasting/blob/main/notebooks/01_analyse_catalogue.ipynb), [Part 2](https://nbviewer.org/github/bader28-lab/music-streaming-trends-forecasting/blob/main/notebooks/02_prevision_series_temporelles.ipynb).
 
-## ▶️ How to reproduce
+## How to reproduce
 
 ```bash
 pip install -r requirements.txt
@@ -114,7 +114,7 @@ cd presentation
 python build_figures.py && python assembler_support.py
 ```
 
-## ⚠️ Limitations
+## Limitations
 
 - **A single forecast:** pop in the global chart. Other genres and markets remain to be evaluated.
 - **A single train/test split.** Walk-forward validation over several periods would be more robust.
@@ -124,10 +124,10 @@ python build_figures.py && python assembler_support.py
 - **Correlation is not causation:** the relationships measured are associations, not effects.
 - **Success probably depends mostly on variables missing from the data**, such as artist notoriety and promotion.
 
-## 🔒 Privacy
+## Privacy
 
 The data describes tracks and public charts. It contains no personal data about users.
 
-## 👤 Author
+## Author
 
 **Bader B.**, Data Analyst in training at OpenClassrooms
