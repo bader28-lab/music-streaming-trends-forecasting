@@ -37,7 +37,8 @@ body.jp-Notebook > main { max-width: 1080px; margin: 0 auto; }
 .jp-OutputArea-output { overflow-x: auto; }
 @media (max-width: 1000px) { .nb-toc { display: none; } body.jp-Notebook { padding: calc(var(--bar) + 16px) 12px 60px !important; } }
 @media print { .nb-bar, .nb-toc { display: none; } body.jp-Notebook { padding: 0 !important; } }
-</style>"""
+</style>
+<link rel="stylesheet" href="/menu.css"><script src="/menu.js"></script>"""
 
 JS = """<script>
 const bouton = document.getElementById('nb-code');
