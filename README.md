@@ -2,9 +2,11 @@
 
 **What makes a track popular, and where is pop music heading?** Inferential statistics on 114,000 tracks and Prophet forecasting on 9.8 million daily chart entries.
 
+### Open online: [Presentation](https://bader.page/music-streaming-trends-forecasting/) &nbsp;·&nbsp; [Notebook 1: catalog and tests](https://bader.page/music-streaming-trends-forecasting/web/notebook-1.html) &nbsp;·&nbsp; [Notebook 2: forecasting](https://bader.page/music-streaming-trends-forecasting/web/notebook-2.html)
+
 [![Key messages of the study](images/preview_key_messages.png)](https://bader.page/music-streaming-trends-forecasting/)
 
-**[View the interactive presentation](https://bader.page/music-streaming-trends-forecasting/)** · Project 9 of the OpenClassrooms Data Analyst program · Deliverables (notebooks, slides) are in French.
+Project 9 of the OpenClassrooms Data Analyst program · Deliverables (notebooks, slides) are in French.
 
 ## Business context
 
