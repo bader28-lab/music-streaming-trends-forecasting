@@ -2,6 +2,7 @@
 
 Usage: python scripts/build_html.py
 Adds a navigation bar, a table of contents and a button that hides the code.
+Also writes index.html, which shows the slides under the same bar.
 """
 import html
 import re
@@ -22,6 +23,7 @@ body.jp-Notebook > main { max-width: 1080px; margin: 0 auto; }
 .nb-bar { position: fixed; inset: 0 0 auto 0; height: var(--bar); z-index: 50; display: flex; align-items: center; gap: 22px; padding: 0 24px;
   background: #fff; border-bottom: 1px solid var(--line); font: 500 14px/1 -apple-system, "Segoe UI", Roboto, sans-serif; white-space: nowrap; overflow-x: auto; }
 .nb-bar a { color: var(--ink) !important; text-decoration: none; padding: 19px 0 16px; border-bottom: 3px solid transparent; }
+.nb-bar .nom { font-weight: 800; }
 .nb-bar a:hover, .nb-bar a.on { border-color: var(--accent); }
 .nb-bar button { margin-left: auto; font: inherit; padding: 8px 14px; border: 1px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
 .nb-bar button:hover { background: var(--ink); color: #fff; }
@@ -57,6 +59,15 @@ const suivre = () => {
 addEventListener('scroll', suivre, {passive: true}); suivre();
 </script>"""
 
+def menu(actif, bouton):
+    """Navigation bar shared by every page of the project."""
+    racine = 'web/' if actif == 'index.html' else ''
+    on = lambda page: ' class=on aria-current=page' if page == actif else ''
+    accueil = './' if actif == 'index.html' else '../'
+    liens = f'<a href="{accueil}"{on("index.html")}>Présentation</a>' + ''.join(f'<a href="{racine}{f}"{on(f)}>{t}</a>' for _, f, t in PAGES)
+    return f'<nav class="nb-bar" aria-label="Navigation"><a class="nom" href="/">Bader B.</a>{liens}<a href="{REPO}">GitHub</a>{bouton}</nav>'
+
+
 for notebook, sortie, _ in PAGES:
     page, _ = HTMLExporter(template_name='lab').from_filename(str(ROOT / 'notebooks' / f'{notebook}.ipynb'))
     titres = []
@@ -70,9 +81,7 @@ for notebook, sortie, _ in PAGES:
         return f'<h{niveau} id="{ident}">{contenu.replace(chr(182), "")}</h{niveau}>'
 
     page = re.sub(r'<h([23]) id="[^"]*">(.*?)</h\1>', identifiant, page, flags=re.S)
-    barre = '<nav class="nb-bar" aria-label="Navigation"><a href="../">Présentation</a>' + ''.join(
-        f'<a href="{f}"{" class=on aria-current=page" if f == sortie else ""}>{t}</a>' for _, f, t in PAGES)
-    barre += f'<a href="{REPO}">GitHub</a><button id="nb-code" type="button">Masquer le code</button></nav>'
+    barre = menu(sortie, '<button id="nb-code" type="button">Masquer le code</button>')
     toc = '<nav class="nb-toc" aria-label="Sommaire">' + ''.join(
         f'<a class="h{n}" href="#{i}">{html.escape(t)}</a>' for n, i, t in titres) + '</nav>'
     titre = dict((f, t) for _, f, t in PAGES)[sortie]
@@ -82,3 +91,17 @@ for notebook, sortie, _ in PAGES:
     debut, fin = page.rsplit('</body>', 1)
     (ROOT / 'web' / sortie).write_text(debut + JS + '</body>' + fin, encoding='utf-8')
     print(sortie, len(titres), 'titres', round((ROOT / 'web' / sortie).stat().st_size / 1e6, 1), 'Mo')
+
+# Presentation page: the slides fill the space left under the navigation bar
+plein = '<button id="plein" type="button" hidden>Plein écran</button>'
+(ROOT / 'index.html').write_text(f'''<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Présentation | Tendances du streaming musical</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">{CSS}
+<style>html, body {{ margin: 0; height: 100%; overflow: hidden; }} iframe {{ position: fixed; top: var(--bar); left: 0; border: 0; width: 100%; height: calc(100% - var(--bar)); }}</style></head>
+<body>{menu('index.html', plein)}<iframe id="slides" src="presentation/support_soutenance.html" title="Présentation" allowfullscreen></iframe>
+<script>
+const slides = document.getElementById('slides'), plein = document.getElementById('plein');
+slides.onload = () => slides.contentWindow.focus();
+plein.hidden = !document.fullscreenEnabled;
+plein.onclick = () => slides.requestFullscreen().then(() => slides.contentWindow.focus());
+</script></body></html>''', encoding='utf-8')

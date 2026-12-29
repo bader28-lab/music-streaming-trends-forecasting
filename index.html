@@ -1,3 +1,33 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Tendances du streaming musical | Bader B.</title><meta http-equiv="refresh" content="0; url=presentation/support_soutenance.html"><link rel="canonical" href="presentation/support_soutenance.html"></head>
-<body><a href="presentation/support_soutenance.html">Tendances du streaming musical</a></body></html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Présentation | Tendances du streaming musical</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>
+:root { --accent: #ff3300; --ink: #111; --line: #e4e4e4; --bar: 52px; --side: 290px; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 16px); }
+body.jp-Notebook { margin: 0; padding: calc(var(--bar) + 24px) 32px 80px calc(var(--side) + 32px) !important; background: #fff; }
+body.jp-Notebook > main { max-width: 1080px; margin: 0 auto; }
+.nb-bar { position: fixed; inset: 0 0 auto 0; height: var(--bar); z-index: 50; display: flex; align-items: center; gap: 22px; padding: 0 24px;
+  background: #fff; border-bottom: 1px solid var(--line); font: 500 14px/1 -apple-system, "Segoe UI", Roboto, sans-serif; white-space: nowrap; overflow-x: auto; }
+.nb-bar a { color: var(--ink) !important; text-decoration: none; padding: 19px 0 16px; border-bottom: 3px solid transparent; }
+.nb-bar .nom { font-weight: 800; }
+.nb-bar a:hover, .nb-bar a.on { border-color: var(--accent); }
+.nb-bar button { margin-left: auto; font: inherit; padding: 8px 14px; border: 1px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+.nb-bar button:hover { background: var(--ink); color: #fff; }
+.nb-toc { position: fixed; top: var(--bar); left: 0; bottom: 0; width: var(--side); box-sizing: border-box; overflow-y: auto; padding: 20px 16px 40px 24px;
+  border-right: 1px solid var(--line); background: #fafafa; font: 13px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif; }
+.nb-toc a { display: block; color: #444 !important; text-decoration: none; padding: 4px 8px; border-left: 2px solid transparent; }
+.nb-toc a.h2 { font-weight: 600; color: var(--ink) !important; margin-top: 8px; }
+.nb-toc a.h3 { padding-left: 20px; }
+.nb-toc a:hover, .nb-toc a.on { border-color: var(--accent); background: #fff; }
+.no-code .jp-CodeCell .jp-Cell-inputWrapper { display: none; }
+.jp-OutputArea-output { overflow-x: auto; }
+@media (max-width: 1000px) { .nb-toc { display: none; } body.jp-Notebook { padding: calc(var(--bar) + 16px) 12px 60px !important; } }
+@media print { .nb-bar, .nb-toc { display: none; } body.jp-Notebook { padding: 0 !important; } }
+</style>
+<style>html, body { margin: 0; height: 100%; overflow: hidden; } iframe { position: fixed; top: var(--bar); left: 0; border: 0; width: 100%; height: calc(100% - var(--bar)); }</style></head>
+<body><nav class="nb-bar" aria-label="Navigation"><a class="nom" href="/">Bader B.</a><a href="./" class=on aria-current=page>Présentation</a><a href="web/notebook-1.html">1. Analyse du catalogue</a><a href="web/notebook-2.html">2. Prévision des tendances</a><a href="https://github.com/bader28-lab/music-streaming-trends-forecasting">GitHub</a><button id="plein" type="button" hidden>Plein écran</button></nav><iframe id="slides" src="presentation/support_soutenance.html" title="Présentation" allowfullscreen></iframe>
+<script>
+const slides = document.getElementById('slides'), plein = document.getElementById('plein');
+slides.onload = () => slides.contentWindow.focus();
+plein.hidden = !document.fullscreenEnabled;
+plein.onclick = () => slides.requestFullscreen().then(() => slides.contentWindow.focus());
+</script></body></html>
