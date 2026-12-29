@@ -2,9 +2,9 @@
 
 **What makes a track popular, and where is pop music heading?** Inferential statistics on 114,000 tracks and Prophet forecasting on 9.8 million daily chart entries.
 
-[![Key messages of the study](images/preview_key_messages.png)](https://p9-streaming-musical.vercel.app)
+[![Key messages of the study](images/preview_key_messages.png)](https://bader.page/music-streaming-trends-forecasting/)
 
-**[View the interactive presentation](https://p9-streaming-musical.vercel.app)** · Project 9 of the OpenClassrooms Data Analyst program · Deliverables (notebooks, slides) are in French.
+**[View the interactive presentation](https://bader.page/music-streaming-trends-forecasting/)** · Project 9 of the OpenClassrooms Data Analyst program · Deliverables (notebooks, slides) are in French.
 
 ## Business context
 
@@ -95,12 +95,15 @@ The data was provided by OpenClassrooms and is not included in this repository (
 │   ├── assembler_support.py                  Inserts the charts into the template
 │   ├── support_template.html                 Slide template
 │   └── figures/                              Charts exported as JSON
+├── web/                                      Web version of the notebooks, served by GitHub Pages
+├── scripts/
+│   └── build_html.py                         Builds the web version
 ├── images/                                   Screenshots used in this README
 ├── data/                                     Data location (not versioned)
 └── requirements.txt
 ```
 
-The notebooks are large because their Plotly charts are saved inside them. If GitHub does not render them, open them with nbviewer: [Part 1](https://nbviewer.org/github/bader28-lab/music-streaming-trends-forecasting/blob/main/notebooks/01_analyse_catalogue.ipynb), [Part 2](https://nbviewer.org/github/bader28-lab/music-streaming-trends-forecasting/blob/main/notebooks/02_prevision_series_temporelles.ipynb).
+GitHub does not display the interactive charts of the notebooks: read them in their web version, [Part 1: catalog and tests](https://bader.page/music-streaming-trends-forecasting/web/notebook-1.html) (heavy page, about 8 MB to download) and [Part 2: forecasting](https://bader.page/music-streaming-trends-forecasting/web/notebook-2.html).
 
 ## How to reproduce
 
@@ -130,4 +133,4 @@ The data describes tracks and public charts. It contains no personal data about 
 
 ## Author
 
-**Bader B.**, Data Analyst in training at OpenClassrooms
+**Bader B.**, Data Analyst in training at OpenClassrooms · [bader.page](https://bader.page) · [LinkedIn](https://www.linkedin.com/in/bader-b-2340a13b6/)
